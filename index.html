@@ -72,7 +72,55 @@
           <button class="view-btn" data-view="top">俯视视角</button>
           <button class="view-btn" data-view="street">街道视角</button>
         </div>
+        <button class="fps-btn" id="fps-btn">🎮 FPS模式</button>
       </div>
+      
+      <div class="panel-section">
+        <h3>🌪️ 自然灾害</h3>
+        <div class="disaster-status" id="disaster-status">无灾害</div>
+        <div class="disaster-buttons">
+          <button class="disaster-btn" data-disaster="none">❌ 关闭</button>
+          <button class="disaster-btn" data-disaster="tornado">🌪️ 龙卷风</button>
+          <button class="disaster-btn" data-disaster="hail">🧊 冰雹</button>
+          <button class="disaster-btn" data-disaster="flood">🌊 洪水</button>
+        </div>
+        <div class="disaster-control">
+          <label for="disaster-slider">灾害强度</label>
+          <input type="range" id="disaster-slider" min="1" max="5" step="1" value="3">
+          <span id="disaster-intensity">强度: 3</span>
+        </div>
+      </div>
+      
+      <div class="panel-section">
+        <h3>📹 录制与回放</h3>
+        <div class="recording-controls">
+          <button class="record-btn" id="record-btn">⏺️ 录制</button>
+          <button class="stop-record-btn" id="stop-record-btn">⏹️ 停止</button>
+          <button class="play-btn" id="play-btn">▶️ 播放</button>
+          <button class="pause-btn" id="pause-btn">⏸️ 暂停</button>
+          <button class="stop-play-btn" id="stop-play-btn">⏹️ 停止</button>
+          <button class="export-btn" id="export-btn">📤 导出</button>
+          <button class="import-btn" id="import-btn">📥 导入</button>
+          <input type="file" id="import-input" accept=".json" style="display: none;">
+        </div>
+        <div class="playback-control">
+          <input type="range" id="playback-progress" min="0" max="100" step="0.1" value="0">
+          <span id="playback-time">00:00 / 00:00</span>
+        </div>
+        <div class="speed-controls">
+          <span>速度:</span>
+          <button class="speed-btn active" data-speed="0.5">0.5x</button>
+          <button class="speed-btn" data-speed="1">1x</button>
+          <button class="speed-btn" data-speed="2">2x</button>
+          <button class="speed-btn" data-speed="4">4x</button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="recording-indicator" class="recording-indicator">
+      <div class="recording-dot"></div>
+      <span>录制中</span>
+      <span class="recording-time">00:00</span>
     </div>
     
     <div id="lightning-flash" class="lightning-flash"></div>

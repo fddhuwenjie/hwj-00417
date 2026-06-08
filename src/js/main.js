@@ -5,6 +5,9 @@ import { TownBuilder } from './TownBuilder.js'
 import { WeatherSystem } from './WeatherSystem.js'
 import { TimeSystem } from './TimeSystem.js'
 import { UIController } from './UIController.js'
+import { DisasterSystem } from './DisasterSystem.js'
+import { RecordingSystem } from './RecordingSystem.js'
+import { FPSController } from './FPSController.js'
 
 class MainApp {
   constructor() {
@@ -12,7 +15,10 @@ class MainApp {
     this.townBuilder = new TownBuilder(this.sceneManager)
     this.weatherSystem = new WeatherSystem(this.sceneManager)
     this.timeSystem = new TimeSystem(this.sceneManager, this.weatherSystem)
+    this.disasterSystem = new DisasterSystem(this.sceneManager, this.townBuilder)
     this.uiController = new UIController(this)
+    this.recordingSystem = null
+    this.fpsController = null
     
     this.init()
   }
@@ -22,7 +28,12 @@ class MainApp {
     this.townBuilder.build()
     this.weatherSystem.init()
     this.timeSystem.init()
+    this.disasterSystem.init()
     this.uiController.init()
+    
+    this.recordingSystem = new RecordingSystem(this)
+    this.fpsController = new FPSController(this)
+    this.fpsController.init()
     
     this.timeSystem.setTime(12)
     this.weatherSystem.setWeather('sunny', 0)
@@ -72,10 +83,16 @@ class MainApp {
     
     const delta = this.sceneManager.clock.getDelta()
     
-    this.controls.update()
+    if (this.controls && this.controls.enabled) {
+      this.controls.update()
+    }
+    
     this.timeSystem.update(delta)
     this.weatherSystem.update(delta)
     this.townBuilder.update(delta)
+    this.disasterSystem.update(delta)
+    this.recordingSystem.update()
+    this.fpsController.update(delta)
     this.uiController.update()
     
     this.sceneManager.render()
