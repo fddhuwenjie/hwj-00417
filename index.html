@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D天气效果展示</title>
+  <link rel="stylesheet" href="./src/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene-canvas"></canvas>
+    
+    <div id="ui-panel">
+      <div class="panel-section">
+        <h3>🌤️ 天气控制</h3>
+        <div class="weather-buttons">
+          <button class="weather-btn active" data-weather="sunny">☀️ 晴天</button>
+          <button class="weather-btn" data-weather="cloudy">⛅ 多云</button>
+          <button class="weather-btn" data-weather="rainy">🌧️ 雨天</button>
+          <button class="weather-btn" data-weather="snowy">❄️ 雪天</button>
+          <button class="weather-btn" data-weather="foggy">🌫️ 雾天</button>
+          <button class="weather-btn" data-weather="sandstorm">🌪️ 沙尘暴</button>
+        </div>
+      </div>
+      
+      <div class="panel-section">
+        <h3>⏰ 时间控制</h3>
+        <div class="time-control">
+          <input type="range" id="time-slider" min="0" max="24" step="0.1" value="12">
+          <span id="time-display">12:00</span>
+        </div>
+        <div class="time-buttons">
+          <button class="time-btn" data-time="6">🌅 日出</button>
+          <button class="time-btn active" data-time="12">☀️ 正午</button>
+          <button class="time-btn" data-time="18">🌇 日落</button>
+          <button class="time-btn" data-time="0">🌙 夜晚</button>
+        </div>
+      </div>
+      
+      <div class="panel-section">
+        <h3>📊 环境数据</h3>
+        <div class="env-data">
+          <div class="data-item">
+            <span class="data-label">🌡️ 温度</span>
+            <span class="data-value" id="temp-value">25°C</span>
+          </div>
+          <div class="data-item">
+            <span class="data-label">💨 风速</span>
+            <span class="data-value" id="wind-value">5 m/s</span>
+          </div>
+          <div class="data-item">
+            <span class="data-label">💧 湿度</span>
+            <span class="data-value" id="humidity-value">60%</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="panel-section">
+        <h3>🎬 过渡进度</h3>
+        <div class="transition-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span id="transition-status">就绪</span>
+        </div>
+      </div>
+      
+      <div class="panel-section">
+        <h3>🎮 视角控制</h3>
+        <div class="view-buttons">
+          <button class="view-btn" data-view="default">默认视角</button>
+          <button class="view-btn" data-view="top">俯视视角</button>
+          <button class="view-btn" data-view="street">街道视角</button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="lightning-flash" class="lightning-flash"></div>
+  </div>
+  
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>
